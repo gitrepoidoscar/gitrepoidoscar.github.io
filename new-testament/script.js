@@ -18,11 +18,14 @@
     var lastY = window.scrollY;
     var ticking = false;
     var current = null;
+    var supportsScrollTimeline = window.CSS && typeof CSS.supports === "function" && CSS.supports("animation-timeline", "scroll()");
 
     function onScroll() {
         var y = window.scrollY;
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+        if (bar && !supportsScrollTimeline) {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+        }
 
         if (nav && hero) {
             var overHero = y < hero.offsetHeight - nav.offsetHeight - 10;
@@ -51,6 +54,7 @@
             if (y > 600 && y > lastY + 6) nav.classList.add("is-hidden");
             else if (y < lastY - 6 || y <= 600) nav.classList.remove("is-hidden");
         }
+        document.body.classList.toggle("nav-is-hidden", Boolean(nav && nav.classList.contains("is-hidden")));
         lastY = y;
         ticking = false;
     }
@@ -119,8 +123,8 @@
                 var visible = tabs.filter(function (t) { return !t.hidden; });
                 var idx = visible.indexOf(tab);
                 var n = null;
-                if (e.key === "ArrowRight") n = visible[(idx + 1) % visible.length];
-                if (e.key === "ArrowLeft") n = visible[(idx - 1 + visible.length) % visible.length];
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") n = visible[(idx + 1) % visible.length];
+                if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = visible[(idx - 1 + visible.length) % visible.length];
                 if (e.key === "Home") n = visible[0];
                 if (e.key === "End") n = visible[visible.length - 1];
                 if (n) { e.preventDefault(); select(n, true); }
@@ -129,7 +133,15 @@
     });
 
     // Reading lens mode bar
+    var LENS_HINTS = {
+        full: "Showing all 5 layers",
+        scripture: "Scripture essays & Greek lexicon",
+        novel: "Bob Chance’s year & art plates",
+        practice: "Monday Morning Field Log"
+    };
+    var lensHint = document.getElementById("lens-hint");
     var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-set-mode]"));
+    var firstChapter = document.getElementById("signal-in-the-noise");
     modeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
             var mode = btn.getAttribute("data-set-mode") || "full";
@@ -139,6 +151,13 @@
                 b.classList.toggle("is-active", active);
                 b.setAttribute("aria-pressed", active ? "true" : "false");
             });
+            if (lensHint && LENS_HINTS[mode]) {
+                lensHint.textContent = LENS_HINTS[mode];
+            }
+            if (mode !== "full" && firstChapter && window.scrollY < firstChapter.offsetTop - 160) {
+                var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                firstChapter.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+            }
         });
     });
 
@@ -178,6 +197,7 @@
 
     // Checkable Monday Morning Field Log (persisted in localStorage)
     var practiceInputs = Array.prototype.slice.call(document.querySelectorAll("input[data-practice-id]"));
+    var chapterBadges = Array.prototype.slice.call(document.querySelectorAll("[data-chapter-badge]"));
     var progressBadge = document.getElementById("practice-progress");
     var totalChapters = document.querySelectorAll("section.chapter").length || 17;
     if (practiceInputs.length) {
@@ -186,11 +206,27 @@
         try { saved = JSON.parse(window.localStorage.getItem(PKEY) || "{}") || {}; } catch (err) { saved = {}; }
         function refreshPractice() {
             var practicedChapters = {};
+            var perChapter = {};
             practiceInputs.forEach(function (inp) {
                 var id = inp.getAttribute("data-practice-id");
                 var ch = inp.getAttribute("data-practice-chapter");
-                if (inp.checked && ch) practicedChapters[ch] = true;
+                if (ch) {
+                    if (!perChapter[ch]) perChapter[ch] = { done: 0, total: 0 };
+                    perChapter[ch].total += 1;
+                    if (inp.checked) {
+                        perChapter[ch].done += 1;
+                        practicedChapters[ch] = true;
+                    }
+                }
                 saved[id] = inp.checked ? 1 : 0;
+            });
+            chapterBadges.forEach(function (badge) {
+                var ch = badge.getAttribute("data-chapter-badge");
+                var st = perChapter[ch];
+                if (st) {
+                    badge.textContent = st.done + " / " + st.total + " done";
+                    badge.classList.toggle("is-complete", st.total > 0 && st.done === st.total);
+                }
             });
             try { window.localStorage.setItem(PKEY, JSON.stringify(saved)); } catch (err) { /* ignore */ }
             if (progressBadge) {
@@ -206,6 +242,49 @@
         });
         refreshPractice();
     }
+
+    // One-click Suno prompt & lyrics copy
+    document.querySelectorAll("[data-copy-suno]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var card = btn.closest("[data-suno-card]");
+            if (!card) return;
+            var titleEl = card.querySelector("[data-suno-title]");
+            var styleEl = card.querySelector("[data-suno-style]");
+            var lyricsEl = card.querySelector("[data-suno-lyrics]");
+            var payload = [
+                titleEl ? "Title: " + titleEl.textContent.trim() : "",
+                styleEl ? "Style: " + styleEl.textContent.trim() : "",
+                "",
+                lyricsEl ? lyricsEl.innerText.trim() : ""
+            ].filter(Boolean).join("\n");
+
+            function markCopied() {
+                var orig = btn.textContent;
+                btn.textContent = "Copied to clipboard ✓";
+                btn.classList.add("is-copied");
+                window.setTimeout(function () {
+                    btn.textContent = orig;
+                    btn.classList.remove("is-copied");
+                }, 2200);
+            }
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                navigator.clipboard.writeText(payload).then(markCopied).catch(function () {
+                    markCopied();
+                });
+            } else {
+                var ta = document.createElement("textarea");
+                ta.value = payload;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+                document.body.removeChild(ta);
+                markCopied();
+            }
+        });
+    });
 
     // Motion toggle
     var motion = document.querySelector(".motion-toggle");
