@@ -95,7 +95,7 @@
         }
     });
 
-    // WAI-ARIA tabs (4-layer lens desks & 27-book Canon Explorer)
+    // WAI-ARIA tabs
     document.querySelectorAll("[role='tablist']").forEach(function (list) {
         var tabs = Array.prototype.slice.call(list.querySelectorAll("[role='tab']"));
         function select(tab, focus) {
@@ -112,18 +112,100 @@
                 tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
             }
         }
+        list._selectTab = select;
         tabs.forEach(function (tab, i) {
             tab.addEventListener("click", function () { select(tab, false); });
             tab.addEventListener("keydown", function (e) {
+                var visible = tabs.filter(function (t) { return !t.hidden; });
+                var idx = visible.indexOf(tab);
                 var n = null;
-                if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
-                if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
-                if (e.key === "Home") n = tabs[0];
-                if (e.key === "End") n = tabs[tabs.length - 1];
+                if (e.key === "ArrowRight") n = visible[(idx + 1) % visible.length];
+                if (e.key === "ArrowLeft") n = visible[(idx - 1 + visible.length) % visible.length];
+                if (e.key === "Home") n = visible[0];
+                if (e.key === "End") n = visible[visible.length - 1];
                 if (n) { e.preventDefault(); select(n, true); }
             });
         });
     });
+
+    // Reading lens mode bar
+    var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-set-mode]"));
+    modeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var mode = btn.getAttribute("data-set-mode") || "full";
+            document.body.setAttribute("data-mode", mode);
+            modeBtns.forEach(function (b) {
+                var active = b === btn;
+                b.classList.toggle("is-active", active);
+                b.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+        });
+    });
+
+    // 27-Book Canon Genre Filters
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-genre-filter]"));
+    var canonSvg = document.getElementById("canon-svg");
+    var eraTabsList = document.querySelector(".era-tabs");
+    if (filterBtns.length && eraTabsList) {
+        var bookTabs = Array.prototype.slice.call(eraTabsList.querySelectorAll("[role='tab']"));
+        var svgPts = canonSvg ? Array.prototype.slice.call(canonSvg.querySelectorAll(".pt")) : [];
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var genre = btn.getAttribute("data-genre-filter");
+                filterBtns.forEach(function (b) {
+                    var on = b === btn;
+                    b.classList.toggle("is-active", on);
+                    b.setAttribute("aria-pressed", on ? "true" : "false");
+                });
+                svgPts.forEach(function (pt) {
+                    var match = genre === "All" || pt.getAttribute("data-genre") === genre;
+                    pt.classList.toggle("is-dim", !match);
+                });
+                var firstVisible = null;
+                var selectedStillVisible = false;
+                bookTabs.forEach(function (t) {
+                    var match = genre === "All" || t.getAttribute("data-genre") === genre;
+                    t.hidden = !match;
+                    if (match && !firstVisible) firstVisible = t;
+                    if (match && t.getAttribute("aria-selected") === "true") selectedStillVisible = true;
+                });
+                if (!selectedStillVisible && firstVisible && eraTabsList._selectTab) {
+                    eraTabsList._selectTab(firstVisible, false);
+                }
+            });
+        });
+    }
+
+    // Checkable Monday Morning Field Log (persisted in localStorage)
+    var practiceInputs = Array.prototype.slice.call(document.querySelectorAll("input[data-practice-id]"));
+    var progressBadge = document.getElementById("practice-progress");
+    var totalChapters = document.querySelectorAll("section.chapter").length || 17;
+    if (practiceInputs.length) {
+        var PKEY = "ordinary-kingdom-practices-v1";
+        var saved = {};
+        try { saved = JSON.parse(window.localStorage.getItem(PKEY) || "{}") || {}; } catch (err) { saved = {}; }
+        function refreshPractice() {
+            var practicedChapters = {};
+            practiceInputs.forEach(function (inp) {
+                var id = inp.getAttribute("data-practice-id");
+                var ch = inp.getAttribute("data-practice-chapter");
+                if (inp.checked && ch) practicedChapters[ch] = true;
+                saved[id] = inp.checked ? 1 : 0;
+            });
+            try { window.localStorage.setItem(PKEY, JSON.stringify(saved)); } catch (err) { /* ignore */ }
+            if (progressBadge) {
+                var count = Object.keys(practicedChapters).length;
+                progressBadge.textContent = count + " / " + totalChapters + " chapters practiced";
+                progressBadge.classList.toggle("has-progress", count > 0);
+            }
+        }
+        practiceInputs.forEach(function (inp) {
+            var id = inp.getAttribute("data-practice-id");
+            if (saved[id]) inp.checked = true;
+            inp.addEventListener("change", refreshPractice);
+        });
+        refreshPractice();
+    }
 
     // Motion toggle
     var motion = document.querySelector(".motion-toggle");

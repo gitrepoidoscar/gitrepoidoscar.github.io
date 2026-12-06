@@ -27,6 +27,7 @@
   --violet: #7a5c8f;
   --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --font-ui: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-body: "Newsreader", "Iowan Old Style", Georgia, serif;
   --measure: 46rem;
   --s1: 0.4rem;
@@ -295,7 +296,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- side rail ---------- */
 .chapter-rail { display: none; }
-@media (min-width: 1200px) {
+@media (min-width: 1360px) {
   .chapter-rail {
     display: block;
     position: fixed;
@@ -861,7 +862,7 @@ body.motion-paused .sparkles { animation-play-state: paused; }
 .music-why { font-size: 1rem; }
 .music-evidence { font-size: 0.88rem; color: var(--muted-light); }
 .ev-label { font-family: var(--font-ui); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-right: 0.3rem; }
-.embed-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); }
+.embed-frame { position: relative; z-index: 1; isolation: isolate; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); }
 .embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ---------- movement dividers ---------- */
@@ -1389,3 +1390,246 @@ figure.video h3 { font-family: var(--font-display); font-style: italic; font-wei
   .chapter.is-dark, .site-hero, .eras, .overture, .coda { background: #fff !important; color: #000 !important; }
   [role="tabpanel"][hidden] { display: block !important; }
 }
+
+
+/* ==========================================================================
+   Pulitzer Editorial Upgrades — Reading Bar, Compass, Filters, Ledger,
+   Movement Diagrams, Dual-Track Scripture & Greek Lexicon, Field Log
+   ========================================================================== */
+
+/* ---------- sticky reading mode bar ---------- */
+.reading-bar {
+  position: sticky;
+  top: 0;
+  z-index: 48;
+  background: rgba(20, 17, 14, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-light);
+  border-bottom: 1px solid rgba(212, 162, 76, 0.25);
+}
+.reading-bar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+.rb-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.rb-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.rb-btn {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.85rem;
+  border-radius: 99px;
+  border: 1px solid var(--line-light);
+  background: transparent;
+  color: var(--muted-light);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.rb-btn:hover { color: var(--text-light); border-color: rgba(212, 162, 76, 0.55); }
+.rb-btn.is-active { background: var(--accent); color: #140f08; border-color: var(--accent); }
+.practice-progress {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted-light);
+  padding: 0.3rem 0.7rem;
+  border-radius: 99px;
+  border: 1px solid var(--line-light);
+}
+.practice-progress.has-progress { color: var(--accent); border-color: rgba(212, 162, 76, 0.55); }
+
+/* Reading-lens filtering (full mode shows everything by default) */
+body[data-mode="scripture"] .parable-frame,
+body[data-mode="scripture"] .studio-drawer { display: none; }
+body[data-mode="novel"] .scripture-study-grid,
+body[data-mode="novel"] .readings,
+body[data-mode="novel"] .counterpoint,
+body[data-mode="novel"] .practice,
+body[data-mode="novel"] .booth,
+body[data-mode="novel"] .studio-drawer { display: none; }
+body[data-mode="practice"] .scripture-study-grid,
+body[data-mode="practice"] .parable-frame,
+body[data-mode="practice"] .readings,
+body[data-mode="practice"] .counterpoint,
+body[data-mode="practice"] figure.art,
+body[data-mode="practice"] .art-pair,
+body[data-mode="practice"] .booth,
+body[data-mode="practice"] .studio-drawer { display: none; }
+
+/* ---------- life-situation compass ---------- */
+.compass {
+  background:
+    radial-gradient(ellipse 65% 50% at 10% 0%, rgba(212, 162, 76, 0.12), transparent 70%),
+    var(--ink);
+  border-top: 1px solid var(--line-light);
+}
+.compass-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin-top: var(--s4);
+}
+.compass-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.2rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line-light);
+  border-top: 3px solid var(--cc, var(--accent));
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.compass-card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.065); border-color: var(--cc, var(--accent)); }
+@media (prefers-reduced-motion: reduce) {
+  .compass-card { transition: none; }
+  .compass-card:hover { transform: none; }
+}
+.cc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.65rem; }
+.cc-tag { font-family: var(--font-ui); font-weight: 800; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cc, var(--accent)); }
+.cc-ch { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted-light); white-space: nowrap; flex-shrink: 0; }
+.cc-question { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.32rem; line-height: 1.22; margin-bottom: 0.75rem; flex: 1; }
+.cc-meta { font-size: 0.88rem; color: var(--muted-light); margin-bottom: 0.65rem; }
+.cc-meta strong { color: var(--text-light); font-weight: 600; }
+.cc-go { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cc, var(--accent)); }
+
+/* ---------- genre filters & crosswalk ledger ---------- */
+.genre-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: var(--s3) 0 0; }
+.gf-btn {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  border: 1px solid var(--line-light);
+  background: transparent;
+  color: var(--muted-light);
+  cursor: pointer;
+}
+.gf-btn:hover { color: var(--text-light); border-color: var(--accent); }
+.gf-btn.is-active { background: var(--accent); color: #140f08; border-color: var(--accent); }
+.canon-chart .pt.is-dim { opacity: 0.18; }
+
+.canon-ledger {
+  margin-top: var(--s3);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.025);
+}
+.canon-ledger summary {
+  cursor: pointer;
+  padding: 0.95rem 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ledger-scroll { overflow-x: auto; padding: 0 1.25rem 1.25rem; }
+.canon-ledger table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 680px; }
+.canon-ledger th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line-light);
+}
+.canon-ledger td { padding: 0.55rem 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.canon-ledger td a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* ---------- movement systems diagrams ---------- */
+.mv-diagram { margin: 1.75rem 0 0; padding: 1rem 1.1rem; border-radius: var(--radius); background: rgba(14, 12, 10, 0.88); color: var(--text-light); }
+.mv-diagram figcaption { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+.mv-svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.mv-box { fill: rgba(255, 255, 255, 0.04); stroke: rgba(243, 236, 224, 0.25); stroke-width: 1.2; }
+.mv-box-hi { fill: rgba(212, 162, 76, 0.12); stroke: var(--accent); stroke-width: 1.6; }
+.mv-kicker { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em; fill: var(--accent); }
+.mv-head { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; fill: #f3ece0; }
+.mv-sub { font-family: var(--font-ui); font-size: 9.5px; fill: #beb3a2; }
+.mv-mid { font-family: var(--font-mono); font-size: 8.5px; font-weight: 600; fill: var(--accent); }
+.mv-arrow { stroke: var(--accent); stroke-width: 1.6; }
+.mv-arrowhead { fill: var(--accent); }
+
+/* ---------- dual-track scripture study + greek lexicon + parable dateline ---------- */
+.chapter-body > .scripture-study-grid { grid-column: wide; }
+.scripture-study-grid {
+  display: grid;
+  gap: 1.5rem 2.25rem;
+  margin-bottom: var(--s4);
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--line-dark);
+}
+.is-dark .scripture-study-grid { border-bottom-color: var(--line-light); }
+@media (min-width: 900px) {
+  .scripture-study-grid { grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr); align-items: start; }
+}
+.scripture-essay h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+.scripture-essay p { font-size: 1.08rem; line-height: 1.68; }
+.scripture-essay .scripture-anchor { margin: 1.25rem 0 0; }
+
+.greek-card {
+  padding: 1.4rem 1.35rem;
+  border-radius: var(--radius);
+  border-top: 3px solid var(--era);
+}
+.is-light .greek-card { background: var(--card-light); box-shadow: 0 12px 30px rgba(26, 22, 18, 0.06); }
+.is-dark .greek-card { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line-light); }
+.greek-glyph { font-family: var(--font-display); font-weight: 700; font-size: 2.35rem; line-height: 1.1; color: var(--era-ink); margin: 0.2rem 0; }
+.greek-translit { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
+.greek-literal { font-style: italic; font-size: 0.98rem; margin-bottom: 0.85rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line-dark); }
+.is-dark .greek-literal { border-bottom-color: var(--line-light); }
+.greek-note { font-size: 0.96rem; line-height: 1.58; margin: 0; }
+
+.parable-frame { margin-bottom: var(--s3); }
+.parable-dateline {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--era-ink);
+  margin: 0 0 1rem;
+}
+
+/* ---------- checkable monday morning practices ---------- */
+.practice-steps { list-style: none; margin: 0.85rem 0 1rem; padding: 0; }
+.practice-steps li { margin-bottom: 0.6rem; }
+.practice-check { display: flex; align-items: flex-start; gap: 0.65rem; cursor: pointer; font-size: 1.02rem; line-height: 1.55; }
+.practice-check input {
+  width: 1.1rem; height: 1.1rem;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+  accent-color: var(--era);
+  cursor: pointer;
+}
+.practice-check input:checked + span { opacity: 0.72; text-decoration: line-through; text-decoration-thickness: 1px; }
