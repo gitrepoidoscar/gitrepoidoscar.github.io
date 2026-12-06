@@ -1,0 +1,432 @@
+{
+  "images": [
+    {
+      "kind": "public-domain",
+      "credit": "Caravaggio, The Supper at Emmaus (1601), National Gallery, London · Public Domain via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg",
+      "license": "Public domain",
+      "src": "images/art-caravaggio-emmaus.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "public-domain",
+      "credit": "Caravaggio, The Calling of Saint Matthew (1599–1600), San Luigi dei Francesi, Rome · Public Domain via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Calling-of-st-matthew.jpg",
+      "license": "Public domain",
+      "src": "images/art-caravaggio-matthew.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "public-domain",
+      "credit": "Caravaggio, The Incredulity of Saint Thomas (c. 1601–1602), Sanssouci Picture Gallery · Public Domain via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Caravaggio_Doubting_Thomas.jpg",
+      "license": "Public domain",
+      "src": "images/art-caravaggio-thomas.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "public-domain",
+      "credit": "Albrecht Dürer, The Four Horsemen of the Apocalypse (1498), National Gallery of Art · CC0 / Public Domain via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Four_Horsemen,_1498,_NGA_142352.jpg",
+      "license": "Public domain",
+      "src": "images/art-durer-apocalypse.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "public-domain",
+      "credit": "El Greco, Pentecost (c. 1597–1600), Museo del Prado, Madrid · Public Domain via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg",
+      "license": "Public domain",
+      "src": "images/art-el-greco-pentecost.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "licensed",
+      "credit": "Fra Angelico, The Annunciation (c. 1438–1447), Convent of San Marco, Florence · Photo via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ANGELICO,_Fra_Annunciation,_1437-46_(2236990916).jpg",
+      "license": "CC BY 2.0",
+      "src": "images/art-fra-angelico-annunciation.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "public-domain",
+      "credit": "Giotto di Bondone, The Kiss of Judas (c. 1304–1306), Scrovegni Chapel, Padua · Public Domain via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-31-_-_Kiss_of_Judas.jpg",
+      "license": "Public domain",
+      "src": "images/art-giotto-judas.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "public-domain",
+      "credit": "Rembrandt van Rijn, The Return of the Prodigal Son (c. 1669), State Hermitage Museum · Public Domain via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg",
+      "license": "Public domain",
+      "src": "images/art-rembrandt-prodigal.jpg",
+      "used_as": [
+        "art"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Raking light on winter stone",
+      "notes": "Generated for this edition. Symbolic study of raking light revealing hairline masonry stress beside brass dividers and chalk on a winter morning; no people.",
+      "src": "images/ch-01.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Three stones above the glass valley",
+      "notes": "Generated for this edition. Symbolic desert cliff overlooking a glass-tower skyline with three river stones and brass dividers on slate; no people.",
+      "src": "images/ch-02.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Inverted pyramid over still water",
+      "notes": "Generated for this edition. Symbolic limestone cloister with an inverted stone pyramid hovering above its reflection and a small shaded doorway; no people.",
+      "src": "images/ch-03.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Sapling in cracked concrete",
+      "notes": "Generated for this edition. Symbolic workshop scene showing a green sapling growing through cracked concrete beside an oak workbench and brass plumb bob; no people.",
+      "src": "images/ch-04.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Iron rudder and open ledger",
+      "notes": "Generated for this edition. Prompt summary: riveted iron ship rudder beside an open brass-clasped ledger on oak boatyard bench, single glowing ember near dry timber beams, moody chiaroscuro, no people, no legible text.",
+      "src": "images/ch-05.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Clockwork frame and open window",
+      "notes": "Generated for this edition. Prompt summary: intricate grid of iron gears, brass calipers, and rulers surrounding an open double casement window overlooking calm sunlit sea, crisp daylight, no people, no legible text.",
+      "src": "images/ch-06.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Basin, towel, and sealed letter",
+      "notes": "Generated for this edition. Prompt summary: diagonal warm sunlight in stone workshop, simple wooden stool, stoneware pitcher, washing basin with folded linen towel, folded letter with broken wax seal on terracotta tiles, wood shavings, no people.",
+      "src": "images/ch-07.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Timber truss and seven bronze bells",
+      "notes": "Generated for this edition. Prompt summary: wide architectural illustration of arched timber roof trusses with iron strapping and stone joints meeting at a glowing keystone boss, seven bronze bells on floor skids below, no people, no legible text.",
+      "src": "images/ch-08.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Earthen vessel beside the inspection binder",
+      "notes": "Generated for this edition. Prompt summary: twilight restoration studio, cracked stoneware vessel beside brass calipers and structural inspection ledger under warm desk lamp; no people, no legible text.",
+      "src": "images/ch-09.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Empty hearing room after midnight",
+      "notes": "Generated for this edition. Prompt summary: nocturnal civic mezzanine hearing room, rain-streaked glass, baize table with two manila bid folders and stone basin in cool moonlight; no people, no legible text.",
+      "src": "images/ch-10.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Torn loaf on the riverfront table",
+      "notes": "Generated for this edition. Prompt summary: twilight riverfront kitchen table, torn crusty loaf, stoneware plates, warm tungsten lamp against blue autumn harbor dusk; no people, no legible text.",
+      "src": "images/ch-11.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Four-bench workshop facing the glass towers",
+      "notes": "Generated for this edition. Prompt summary: compact brick carriage-house restoration workshop in crisp autumn sunlight, four wooden benches, stone core cylinders, distant glass towers across bay; no people, no legible text.",
+      "src": "images/ch-12.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Map of connected coastal workshops",
+      "notes": "Generated for this edition. Prompt summary: warm workshop table at night, brass pendant lamps, three wooden harbor models linked by copper wire on a coastal chart, rain on glass; no people, no legible text.",
+      "src": "images/ch-13.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Workbench keys and Friday supper table",
+      "notes": "Generated for this edition. Prompt summary: sunlit oak workbench with hand plane, wood shavings, and shop keys beside a modest wooden dining table set for two; no people, no legible text.",
+      "src": "images/ch-14.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Father’s cedar tool chest and open doorway",
+      "notes": "Generated for this edition. Prompt summary: open cedar tool chest with worn chisels and brass plumb bob on workbench in dim winter garage, warm lamplight through open door to home hallway; no people, no legible text.",
+      "src": "images/ch-15.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Timber library looking across the bay",
+      "notes": "Generated for this edition. Prompt summary: warm oak-and-limestone neighborhood library interior with empty reading tables at dawn, tall windows overlooking winter bay toward distant dark glass towers; no people, no legible text.",
+      "src": "images/ch-16.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Rose window converging on a kitchen table",
+      "notes": "Generated for this edition. Prompt summary: radial stone-and-brass rose window geometry funneling warm chiaroscuro light directly onto a plain oak kitchen table with bread, brass plumb bob, and blank linen notebook; no people, no legible text.",
+      "src": "images/ch-17-deep-pattern.jpg",
+      "used_as": [
+        "chapter-hero"
+      ]
+    },
+    {
+      "kind": "ai-illustration",
+      "credit": "Illustrative AI plate · Dawn in the workshop nave",
+      "notes": "Generated for this edition. Prompt summary: limestone cathedral nave fused with restoration studio, chiaroscuro dawn shaft on oak workbench, brass dividers, open book; no people, no legible text.",
+      "src": "images/hero.jpg",
+      "used_as": [
+        "hero"
+      ]
+    }
+  ],
+  "embeds": [
+    {
+      "provider": "youtube",
+      "id": "3B-V_pG3HPQ",
+      "title": "Fra Angelico, The Annunciation",
+      "chapter": "overture",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "1prweT95Mo0",
+      "title": "Yo-Yo Ma - Bach: Cello Suite No. 1 in G Major, Prélude (Official Video)",
+      "chapter": "overture",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "-yxSjUvh0g8",
+      "title": "A moment of spiritual awakening: Caravaggio's Calling of Saint Matthew",
+      "chapter": "overture",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "YDOENZediM8",
+      "title": "Allegri : Miserere -Tallis Scholars ( Legendary 1980 recording) *",
+      "chapter": "overture",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "asLQmxK7ExY",
+      "title": "Caravaggio, Supper at Emmaus",
+      "chapter": "overture",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "z8ZScAdV8qE",
+      "title": "Anne Akiko Meyers 'Spiegel im Spiegel' (Mirror in Mirror) by Arvo Pärt from 'Smile'",
+      "chapter": "overture",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "FuUm4wjlwB8",
+      "title": "Rachmaninoff: Vespers, Op. 37: VI. Bogoroditse Devo",
+      "chapter": "signal-in-the-noise",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "43sTxRVpRBM",
+      "title": "Goldberg Variations, BWV 988: Aria",
+      "chapter": "three-shortcuts",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "Ohpq5FJOk98",
+      "title": "Byrd: Ave verum corpus, T. 92",
+      "chapter": "inverted-pyramid",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "X8VwCP6grw8",
+      "title": "J.S. Bach: Goldberg Variations, BWV 988: Var. 1",
+      "chapter": "compression-engine",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "n8y94LGsssY",
+      "title": "Handel: Samson Overture | Orquesta Reino de Aragón",
+      "chapter": "rudder-and-ledger",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "kiVbMB6iLPc",
+      "title": "Ludwig van Beethoven - String Quartet No. 15, Op. 132",
+      "chapter": "law-trap",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "FZe3mXlnfNc",
+      "title": "Spiegel im Spiegel for Cello and Piano (Arvo Pärt)",
+      "chapter": "returned-runaway",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "CkL1hdL40i0",
+      "title": "Tallis: Spem in Alium - 1. Spem in Alium",
+      "chapter": "one-body-many-parts",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "qzOmPUu-F_M",
+      "title": "Pergolesi - Stabat Mater (complete/full) - Nathalie Stutzmann",
+      "chapter": "crack-in-clay-jar",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "Zry9dpM1_n4",
+      "title": "Bach - Erbarme dich, mein Gott from St Matthew Passion BWV 244 | Netherlands Bach Society",
+      "chapter": "hour-of-darkness",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "8EBjgiD9zZ4",
+      "title": "Handel: Messiah, HWV 56 / Pt. 1: Overture",
+      "chapter": "unrecognized-stranger",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "0CWpG3GVtA8",
+      "title": "Giotto, Virgin and Child enthroned (Ognissanti Madonna)",
+      "chapter": "resident-aliens",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "2eWjQOdYzMQ",
+      "title": "Vivaldi - Gloria (RV 589)",
+      "chapter": "fire-on-the-network",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "JbaWh7L0jSc",
+      "title": "Cello Suite No. 1 in G Major, BWV 1007: I. Prélude",
+      "chapter": "households-and-succession",
+      "role": "music",
+      "relation": "resonance"
+    },
+    {
+      "provider": "youtube",
+      "id": "OYQe_by2PL8",
+      "title": "In Paradisum - Requiem - Faure",
+      "chapter": "anchor-and-cloud",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "XiBHbadRVBU",
+      "title": "Handel Messiah, Academy of Ancient Music AAM & Choir of The Queen's College, Oxford",
+      "chapter": "unveiling-new-city",
+      "role": "music",
+      "relation": "direct"
+    },
+    {
+      "provider": "youtube",
+      "id": "VLR7s8Rq7Dw",
+      "title": "Adagio for Strings, Op. 11",
+      "chapter": "deep-pattern",
+      "role": "music",
+      "relation": "resonance"
+    }
+  ]
+}
